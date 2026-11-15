@@ -1,11 +1,5 @@
 ﻿using HarmonyLib;
-using OVRSimpleJSON;
-using ShipyardExpansion.Scripts;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using UnityEngine;
-//using static System.Net.WebRequestMethods;
 
 namespace ShipyardExpansion.Scripts
 {
@@ -33,6 +27,10 @@ namespace ShipyardExpansion.Scripts
                         if (textures.ContainsKey(i))
                         {
                             tc.allowedTextures.AddRange(textures[i]);
+                        }
+                        if (textures.ContainsKey(-1))
+                        {
+                            tc.allowedTextures.AddRange(textures[-1]);
                         }
                     }
                 }
