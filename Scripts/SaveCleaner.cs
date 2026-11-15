@@ -277,6 +277,14 @@ namespace ShipyardExpansion
                 }
             }
 
+            if ((VersionManager.saveVersion2[1] == 6 && VersionManager.saveVersion2[2] >= 90) || (VersionManager.saveVersion2[1] > 6 && VersionManager.saveVersion2[1] < 13))
+            {
+                if (index == 70)
+                {
+                    data.partActiveOptions.RemoveAt(Plugin.stockParts[refs].Count);
+                    data.partActiveOptions.RemoveAt(Plugin.stockParts[refs].Count + 2);
+                }
+            }
         }
     }
 }
