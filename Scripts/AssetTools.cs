@@ -93,7 +93,7 @@ namespace ShipyardExpansion
                     SailTextureChanger.AddTexture(tex);
 
                     var metaData = File.ReadAllText(metaPath).Split(',');
-                    if (!(metaData.Length == 1 && metaData[0].ToLower() == "all"))
+                    if (metaData.Length == 1 && metaData[0].Trim().ToLower() == "all")
                     {
                         // -1 is used as a catch-all here. texture will be allowed to all sails
                         if (dict.TryGetValue(-1, out var val))
@@ -109,14 +109,16 @@ namespace ShipyardExpansion
                     {
                         for (int i = 0; i < metaData.Length; i++)
                         {
-                            int.TryParse(metaData[i].Trim(), out int index);
-                            if (dict.TryGetValue(index, out var val))
+                            if (int.TryParse(metaData[i].Trim(), out int index))
                             {
-                                if (!val.Contains(tex.name)) dict[index].Add(tex.name);
-                            }
-                            else
-                            {
-                                dict.Add(index, new List<string> { tex.name });
+                                if (dict.TryGetValue(index, out var val))
+                                {
+                                    if (!val.Contains(tex.name)) dict[index].Add(tex.name);
+                                }
+                                else
+                                {
+                                    dict.Add(index, new List<string> { tex.name });
+                                }
                             }
                         }
                     }

@@ -19,20 +19,22 @@ namespace ShipyardExpansion.Scripts
                         var sc = ___sails[i].gameObject.AddComponent<SailScaler>();
                         sc.Setup();
                     }
-                    if (___sails[i].GetComponent<SailTextureChanger>() == null)
+                    SailTextureChanger tc = ___sails[i].GetComponent<SailTextureChanger>();
+                    if (tc == null)
                     {
-                        var tc = ___sails[i].gameObject.AddComponent<SailTextureChanger>();
+                        tc = ___sails[i].gameObject.AddComponent<SailTextureChanger>();
                         tc.Setup();
-
-                        if (textures.ContainsKey(i))
-                        {
-                            tc.allowedTextures.AddRange(textures[i]);
-                        }
-                        if (textures.ContainsKey(-1))
-                        {
-                            tc.allowedTextures.AddRange(textures[-1]);
-                        }
                     }
+
+                    if (textures.ContainsKey(i))
+                    {
+                        tc.allowedTextures.AddRange(textures[i]);
+                    }
+                    if (textures.ContainsKey(-1))
+                    {
+                        tc.allowedTextures.AddRange(textures[-1]);
+                    }
+                    
                 }
             }
         }
