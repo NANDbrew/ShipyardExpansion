@@ -9,7 +9,23 @@ namespace ShipyardExpansion.Scripts
 {
 
     public class SailTextureChanger : MonoBehaviour
-    { 
+    {
+#if DEBUG
+        public static Dictionary<string, List<int>> texturesToSails = new Dictionary<string, List<int>>();
+        public static string GetCSVList(string textureName)
+        {
+            string text = "not found";
+            if (texturesToSails.ContainsKey(textureName))
+            {
+                text = "";
+                for (int i = 0; i < texturesToSails[textureName].Count; i++)
+                {
+                    text += texturesToSails[textureName][i].ToString() + ",";
+                }
+            }
+            return text;
+        }
+#endif
         // vanilla sail textures for reference
         public static readonly string[] names = new string[]
         {
@@ -103,6 +119,9 @@ namespace ShipyardExpansion.Scripts
             { 18, new List<string>{ names[0], names[3] } },
             { 107, new List<string>{ names[0], names[3] } },
             { 12, new List<string>{ names[0], names[1] } },
+            //{ 156, new List<string>{ names[0], names[1] } },
+            //{ 157, new List<string>{ names[0], names[1] } },
+            //{ 158, new List<string>{ names[0], names[1] } },
 
         };
 
@@ -145,7 +164,18 @@ namespace ShipyardExpansion.Scripts
             }
 
 #if DEBUG
-            allowedTextures = names.ToList();
+            //allowedTextures = names.ToList();
+            foreach (string name in allowedTextures)
+            {
+                if (texturesToSails.ContainsKey(name))
+                {
+                    texturesToSails[name].Add(sail.prefabIndex);
+                }
+                else
+                {
+                    texturesToSails.Add(name, new List<int>{ sail.prefabIndex });
+                }
+            } 
 #endif
         }
         public void SetTexture(string newTextureName)
