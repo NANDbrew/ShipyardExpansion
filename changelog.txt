@@ -44,3 +44,5 @@ v0.12.2
 
 v0.13 (upcoming)
 - add parts for BigBuq aka Baghlah
+- changed brig sidewalls texture
+- merged jong crow's nests into vanilla ones (need to enable "convert saves" when updating)
