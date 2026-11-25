@@ -29,6 +29,7 @@ namespace ShipyardExpansion
             colChecker = GetComponent<SailConnections>().colChecker.transform;
             sail = GetComponent<Sail>();
             baseName = sail.sailName;
+            jibStartAngle = flippable ? scaleablePart.localEulerAngles.x : jibStartAngle;
 
         }
 
@@ -76,7 +77,6 @@ namespace ShipyardExpansion
 
             flippable = sail.category == SailCategory.staysail || SailLimits.flippableSquares.Contains(sail.prefabIndex);
 
-            jibStartAngle = flippable ? scaleablePart.localEulerAngles.x : jibStartAngle;
 
         }
         #region rotation
