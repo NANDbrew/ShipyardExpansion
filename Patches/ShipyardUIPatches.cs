@@ -1,5 +1,6 @@
 ﻿using BepInEx.Bootstrap;
 using HarmonyLib;
+using SE_Bridge;
 using ShipyardExpansion.Scripts;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,6 +21,8 @@ namespace ShipyardExpansion.Patches
         static GameObject flipButton;
         static GameObject textureButton;
         static GameObject unlockButton;
+        static GameObject newPaintButtons;
+        static ShipyardColorPageButton paintButtonLeft;
 
         static int[] partCounts;
 
@@ -133,7 +136,7 @@ namespace ShipyardExpansion.Patches
 
         [HarmonyPatch("Awake")]
         [HarmonyPostfix]
-        public static void AwakePatch(GameObject ___moveUpButton, GameObject ___sailMenu, GameObject ___newPartsMenu)
+        public static void AwakePatch(GameObject ___moveUpButton, GameObject ___sailMenu, GameObject ___newPartsMenu, GameObject ___paintMenu, ref ShipyardButton[] ___paintColorButtons, GameObject ___paintMenuHull)
         {
             GameObject scalingButtons = UnityEngine.GameObject.Instantiate(AssetTools.bundle2.LoadAsset("sail_buttons_new.prefab"), ___moveUpButton.transform.parent) as GameObject;
             
@@ -194,6 +197,21 @@ namespace ShipyardExpansion.Patches
             GameObject cutawayButton = UnityEngine.GameObject.Instantiate(AssetTools.bundle2.LoadAsset("button cutaway toggle.prefab"), ___newPartsMenu.transform) as GameObject;
             cutawayButton.AddComponent<ShipyardCutawayButton>();
             //cutawayButton.transform.Translate(0f, 0.2f, 0f);
+
+            newPaintButtons = UnityEngine.GameObject.Instantiate(___paintMenuHull, ___paintMenu.transform) as GameObject;//UnityEngine.GameObject.Instantiate(AssetTools.bundle2.LoadAsset("paint_buttons.prefab"), ___paintMenu.transform) as GameObject;
+            newPaintButtons.transform.localPosition = new Vector3(newPaintButtons.transform.localPosition.x, -3f, newPaintButtons.transform.localPosition.z);
+            GameObject paintPageButtons = UnityEngine.GameObject.Instantiate(AssetTools.bundle2.LoadAsset("page_buttons.prefab"), newPaintButtons.transform) as GameObject;
+            paintPageButtons.transform.localPosition = new Vector3(0f, -1f, 0f);
+            paintPageButtons.transform.localScale = new Vector3(0.7f, 0.88f, 0.264f);
+            paintPageButtons.transform.localRotation = Quaternion.identity;
+            var paintButtonRight = paintPageButtons.transform.Find("page_right").gameObject.AddComponent<ShipyardColorPageButton>();
+            paintButtonLeft = paintPageButtons.transform.Find("page_left").gameObject.AddComponent<ShipyardColorPageButton>();
+            ShipyardButton[] colorButtons = newPaintButtons.GetComponentsInChildren<ShipyardButton>();
+            paintButtonLeft.colorButtons = colorButtons;
+            paintButtonRight.colorButtons = colorButtons;
+            paintButtonLeft.left = true;
+
+            ___paintColorButtons = ___paintColorButtons.AddRangeToArray(colorButtons);
         }
         [HarmonyPatch("UpdateMoveButtons")]
         [HarmonyPostfix]
@@ -250,6 +268,15 @@ namespace ShipyardExpansion.Patches
             {
                 __result = false;
             }
+        }
+
+        [HarmonyPatch("UpdatePaintColorButtons")]
+        [HarmonyPostfix]
+        public static void UpdatePaintColorButtons()
+        {
+            SE_ColorCompanion component = GameState.currentShipyard.GetCurrentBoat().GetComponent<SE_ColorCompanion>();
+            newPaintButtons.SetActive(component != null && component.parts.Length > 0);
+            if (paintButtonLeft.gameObject.activeInHierarchy) paintButtonLeft.ChangePage(0);
         }
     }
 

@@ -55,7 +55,7 @@ namespace ShipyardExpansion
             else { Debug.Log("ShipyardExpansion: loaded bundle " + bundle2.ToString()); }
 
             // stupid hack to fix fogless shader
-            Material[] mats = (Material[])bundle.LoadAllAssets(typeof(Material));
+            var mats = bundle.LoadAllAssets(typeof(Material));
             foreach (Material m in mats)
             {
                 var shaderName = m.shader.name;
@@ -64,8 +64,9 @@ namespace ShipyardExpansion
                 if (newShader != null)
                 {
                     m.shader = newShader;
-                    //Debug.LogWarning("refreshed shader: " + shaderName + " in material " + m.name);
-
+#if DEBUG
+                    Debug.LogWarning("refreshed shader: " + shaderName + " in material " + m.name);
+#endif
                 }
                 else
                 {
@@ -399,8 +400,33 @@ namespace ShipyardExpansion
                 //Util.AddClothCol(boatRefs.masts[clothCol.colMast], clothCol.GetComponent<CapsuleCollider>());
             }
 
+            BoatCustomColors colors = boatRefs.GetComponent<BoatCustomColors>();
+            if (colors != null)
+            {
+                colors.trims = colors.trims.AddRangeToArray(boatData.paintableTrims);
+                colors.mainHulls = colors.mainHulls.AddRangeToArray(boatData.paintableMainHulls);
+                colors.upperHulls = colors.upperHulls.AddRangeToArray(boatData.paintableUpperHulls);
+                colors.roofs = colors.roofs.AddRangeToArray(boatData.paintableRoofs);
+                colors.masts = colors.masts.AddRangeToArray(boatData.paintableMasts);
+                colors.mainHullsExtra = colors.mainHullsExtra.AddRangeToArray(boatData.paintableMainHullsExtra);
+            }
+
+            var saveable = boatRefs.GetComponent<SaveableObject>();
+            saveable.extraCleanables = saveable.extraCleanables.AddRangeToArray(boatData.extraCleanables);
+            if (saveable.extraCleanables.Length > saveable.extraTextures.Length)
+            {
+                Array.Resize(ref saveable.extraTextures, saveable.extraCleanables.Length);
+            }
+#if DEBUG
+            Debug.Log("SE: adding color companion to " + boatRefs.name);
+#endif
+            var colorComp = boatRefs.gameObject.AddComponent<SE_ColorCompanion>();
+            colorComp.parts = boatData.customPaintables;
+            //colorComp.Setup();
+
             return modParts;
         }
+
         public static IEnumerator ReplaceEmbarkMesh(BoatEmbarkCollider col, Mesh mesh)
         {
             yield return new WaitUntil(() => GameState.playing && !GameState.justStarted);
@@ -419,7 +445,7 @@ namespace ShipyardExpansion
         {
             SE_BoatCustomData boatData = prefab.GetComponent<SE_BoatCustomData>();
 #if DEBUG
-            Debug.Log("working on ladders and flags");
+            Debug.Log("working on ladders and flags for " + prefab.name);
 #endif
             Rigidbody boatRigidbody = boatRefs.gameObject.GetComponent<Rigidbody>();
             foreach (var mast in boatData.masts)
@@ -450,6 +476,11 @@ namespace ShipyardExpansion
                             trapdoor.embarkCol = embarkCol;
                         }*/
 
+            var saveable = boatRefs.GetComponent<SaveableObject>();
+            foreach (var cleanable in boatData.extraCleanables)
+            {
+                AccessTools.Field(cleanable.GetType(), "saveable").SetValue(cleanable, saveable);
+            }
         }
 
     }
