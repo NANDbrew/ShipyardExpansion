@@ -1,14 +1,17 @@
 ﻿using BepInEx;
+using BepInEx.Bootstrap;
 using BepInEx.Configuration;
 using HarmonyLib;
-using System.Reflection;
-using System.Collections.Generic;
-using UnityEngine;
+using SailwindConsole;
 using System;
+using System.Collections.Generic;
+using System.Reflection;
+using UnityEngine;
 
 namespace ShipyardExpansion
 {
     [BepInPlugin(PLUGIN_ID, PLUGIN_NAME, PLUGIN_VERSION)]
+    //[BepInDependency("com.app24.sailwindconsole", BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
         public const string PLUGIN_ID = "com.nandbrew.shipyardexpansion";
@@ -71,7 +74,17 @@ namespace ShipyardExpansion
             autoRemoveSails = Config.Bind("Settings", "Auto-remove sails", true, new ConfigDescription("Automatically remove sails when a mast is removed in the shipyard"));
 
             AssetTools.LoadAssetBundles();
+
+            //if (Chainloader.PluginInfos.ContainsKey("com.app24.sailwindconsole"))
+            //{
+            //    AddConsoleCommands();
+            //}
         }
 
+
+        private void AddConsoleCommands()
+        {
+            ModConsole.AddCommand(new ConsoleCommands.ExportSailTemplatesCommand());
+        }
     }
 }
