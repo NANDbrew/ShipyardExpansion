@@ -277,9 +277,10 @@ namespace ShipyardExpansion
                 }
             }
 
+            // convert Jong crow's nests to v0.13's combo version
             if ((VersionManager.saveVersion2[1] == 6 && VersionManager.saveVersion2[2] >= 90) || (VersionManager.saveVersion2[1] > 6 && VersionManager.saveVersion2[1] < 13))
             {
-                if (index == 70)
+                if (index == 70 && data.partActiveOptions.Count > Plugin.stockParts[refs].Count + 2)
                 {
                     data.partActiveOptions.RemoveAt(Plugin.stockParts[refs].Count);
                     data.partActiveOptions.RemoveAt(Plugin.stockParts[refs].Count + 2);
