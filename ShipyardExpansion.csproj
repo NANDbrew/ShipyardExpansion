@@ -78,6 +78,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\Sailwind\Sailwind_Data\Managed\Oculus.VR.dll</HintPath>
     </Reference>
+    <Reference Include="SailwindConsole">
+      <HintPath>..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\Sailwind\BepInEx\plugins\SailwindConsole\SailwindConsole.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="UnityEngine, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>packages\UnityEngine.Core.2018.1.0\lib\net35\UnityEngine.dll</HintPath>
@@ -112,12 +115,13 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ConfigurationManagerAttributes.cs" />
+    <Compile Include="ConsoleCommands\ExportSailTemplates.cs" />
     <Compile Include="Patches\MastSailRemoverPatch.cs" />
+    <Compile Include="Patches\PaintPatches.cs" />
     <Compile Include="Patches\SailScalePatch.cs" />
     <Compile Include="Patches\SailAreaPatch.cs" />
     <Compile Include="Patches\SailConnectionPatch.cs" />
     <Compile Include="Patches\StarterSetPatch.cs" />
-    <Compile Include="Patches\JunkGaffFixer.cs" />
     <Compile Include="Patches\EnterShipyardPatch.cs" />
     <Compile Include="Patches\SailScalerAdder.cs" />
     <Compile Include="Patches\TopsailPatch.cs" />
@@ -136,6 +140,7 @@
     <Compile Include="Scripts\SailUnlockButton.cs" />
     <Compile Include="Scripts\SailTextureButton.cs" />
     <Compile Include="Scripts\SailTextureChanger.cs" />
+    <Compile Include="Scripts\ShipyardColorPageButton.cs" />
     <Compile Include="Scripts\ShipyardPageButton.cs" />
     <Compile Include="Scripts\ShipyardCutawayButton.cs" />
     <Compile Include="Scripts\ShipyardUnfurlButton.cs" />
