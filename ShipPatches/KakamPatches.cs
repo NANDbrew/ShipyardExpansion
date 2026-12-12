@@ -48,10 +48,10 @@ namespace ShipyardExpansion
             ropeHolder_003.localPosition = new Vector3(-3f, 0f, -11.3f);
             ropeHolder_003.localEulerAngles = new Vector3(270f, 0f, 0f);
 
-            container.Find("Cube_002").SetParent(mizzenMast);
-            container.Find("Cube_003").SetParent(mizzenMast);
-            container.Find("Cube_004").SetParent(structure.Find("struct_var_1__long_roof_"));
-            Util.AddChildOptions(container.Find("hammock_001").GetComponent<BoatPartOption>(), new GameObject[] { structure.Find("mast_003").gameObject });
+            //container.Find("Cube_002").SetParent(mizzenMast);
+            //container.Find("Cube_003").SetParent(mizzenMast);
+            //container.Find("Cube_004").SetParent(structure.Find("struct_var_1__long_roof_"));
+            //Util.AddChildOptions(container.Find("hammock_001").GetComponent<BoatPartOption>(), new GameObject[] { structure.Find("mast_003").gameObject });
             #endregion
 
             var prefab = AssetTools.bundle.LoadAsset<GameObject>("Assets/ShipyardExpansion/SE_parts_kakam.prefab");
