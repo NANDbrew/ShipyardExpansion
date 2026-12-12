@@ -13,7 +13,7 @@ namespace ShipyardExpansion.Scripts
         private static bool state = true;
 
         private static List<Renderer> renderers;
-        private static Type[] types = new Type[] { typeof(HullPlayerCollider), typeof(GPButtonBoatPushCol), typeof(CleanableObject), typeof(SE_Cladding) };
+        private static Type[] types = new Type[] { typeof(HullPlayerCollider), typeof(GPButtonBoatPushCol), typeof(SE_Cladding) };
         public static ShipyardCutawayButton instance;
 
         private void Awake()
