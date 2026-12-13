@@ -263,8 +263,10 @@ namespace ShipyardExpansion.Patches
         [HarmonyPostfix]
         public static void SailCompat(GameObject sailPrefab, ref bool __result)
         {
-            SailCategory category = sailPrefab.GetComponent<Sail>().category;
-            if (GameState.currentShipyard.sailInstaller.GetCurrentMast().midAngleWinch.Length == 0 && category != SailCategory.square && category != SailCategory.staysail)
+            if (__result) { return; }
+            var sail = sailPrefab.GetComponent<SailConnections>();
+            var mast = GameState.currentShipyard.sailInstaller.GetCurrentMast();
+            if ((mast.midAngleWinch == null || mast.midAngleWinch.Length == 0) && sail != null && sail.angleControllerMid != null)
             {
                 __result = false;
             }
