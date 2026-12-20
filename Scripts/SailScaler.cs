@@ -70,10 +70,7 @@ namespace ShipyardExpansion
 
             if (SailLimits.angleLimits.ContainsKey(sail.prefabIndex)) angleLimits = SailLimits.angleLimits[sail.prefabIndex];
             
-            if (sail.category == SailCategory.square)
-            {
-                angleStep = 5;
-            }
+
 
             flippable = sail.category == SailCategory.staysail || SailLimits.flippableSquares.Contains(sail.prefabIndex);
 
@@ -158,13 +155,15 @@ namespace ShipyardExpansion
 
         public void RotateFwd()
         {
+            float localStep = (sail.category == SailCategory.square) ? angleStep * 5 : angleStep;
             Angle = rotatablePart ? rotatablePart.localEulerAngles.y : transform.localEulerAngles.y;
-            SetAngle(Angle + angleStep);
+            SetAngle(Angle + localStep);
         }
         public void RotateBkwd()
         {
+            float localStep = (sail.category == SailCategory.square) ? angleStep * 5 : angleStep;
             Angle = rotatablePart ? rotatablePart.localEulerAngles.y : transform.localEulerAngles.y;
-            SetAngle(Angle - angleStep);
+            SetAngle(Angle - localStep);
         }
         #endregion
 
