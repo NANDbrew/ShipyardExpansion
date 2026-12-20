@@ -42,7 +42,11 @@ v0.12.2
 - fixed missing rope attach point on dhow sprit
 - fixed missing sail texture options for certain sails
 
-v0.13 (upcoming)
+v0.13
 - add parts for BigBuq aka Baghlah
 - changed brig sidewalls texture
 - merged jong crow's nests into vanilla ones (need to enable "convert saves" when updating)
+
+v0.13.1
+- fixed baghlah embark collider
+- fixed sail tilt step size
