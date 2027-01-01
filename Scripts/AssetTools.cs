@@ -81,6 +81,11 @@ namespace ShipyardExpansion
             Dictionary<int, List<string>> dict = new Dictionary<int, List<string>>();
 
             string path = Path.Combine(Directory.GetParent(Plugin.instance.Info.Location).FullName, "SailTextures");
+            if (!Directory.Exists(path))
+            {
+                Debug.LogError("ShipyardExpansion couldn't find sail textures folder");
+                return new Dictionary<int, List<string>>();
+            }
 
             foreach (var metaPath in Directory.GetFiles(path, "*.csv"))
             {
@@ -412,6 +417,10 @@ namespace ShipyardExpansion
             }
 
             var saveable = boatRefs.GetComponent<SaveableObject>();
+            foreach (var cleanable in boatData.extraCleanables)
+            {
+                AccessTools.Method(cleanable.GetType(), "Start").Invoke(cleanable, null);
+            }
             saveable.extraCleanables = saveable.extraCleanables.AddRangeToArray(boatData.extraCleanables);
             if (saveable.extraCleanables.Length > saveable.extraTextures.Length)
             {
